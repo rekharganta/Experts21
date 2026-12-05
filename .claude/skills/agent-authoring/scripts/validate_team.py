@@ -16,6 +16,9 @@ ROOT = os.getcwd()
 AGENTS = os.path.join(ROOT, ".claude", "agents")
 SKILLS = os.path.join(ROOT, ".claude", "skills")
 ROSTER = os.path.join(ROOT, "docs", "expert-roster.md")
+KNOWLEDGE = os.path.join(ROOT, "knowledge")
+BRAINS = os.path.join(ROOT, "docs", "agent-brains.md")
+MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MIN_AGENTS, MAX_AGENTS, MAX_PRELOAD = 10, 50, 32
 
@@ -91,7 +94,7 @@ else:
         skills[d] = fm
 
 # ---- agents ----
-agents, used_skills = {}, set()
+agents, used_skills, persona_names = {}, set(), {}
 if not os.path.isdir(AGENTS):
     errors.append("missing .claude/agents directory")
 else:
@@ -130,6 +133,23 @@ else:
                 errors.append(f"agent {name}: skill '{s}' sets disable-model-invocation and cannot be preloaded")
         if not body.strip():
             errors.append(f"agent {name}: empty system prompt")
+        model = fm.get("model")
+        if not model:
+            warnings.append(f"agent {name}: no model set; choose opus, sonnet or haiku (see docs/agent-brains.md)")
+        elif model not in MODELS and not model.startswith("claude-"):
+            errors.append(f"agent {name}: model '{model}' is not one of {sorted(MODELS)} or a claude-* model ID")
+        if not os.path.isfile(os.path.join(KNOWLEDGE, name, "README.md")):
+            errors.append(f"agent {name}: missing knowledge/{name}/README.md")
+        if f"knowledge/{name}/" not in body:
+            errors.append(f"agent {name}: system prompt must tell it to read knowledge/{name}/ first")
+        pm = re.search(r"^- \*\*Name:\*\* (.+)$", body, re.M)
+        if not pm:
+            warnings.append(f"agent {name}: no '## Persona' section with a '- **Name:**' line")
+        else:
+            first = pm.group(1).split(" (")[0].strip()
+            if first in persona_names:
+                errors.append(f"agent {name}: persona name '{first}' is already used by {persona_names[first]}")
+            persona_names[first] = name
         fm["_file"] = f
         agents[name] = fm
 
@@ -155,6 +175,18 @@ if os.path.isfile(ROSTER):
             errors.append(f"skill {s}: not listed in docs/expert-roster.md")
 else:
     errors.append("docs/expert-roster.md is missing")
+
+if os.path.isfile(BRAINS):
+    btext = open(BRAINS, encoding="utf-8").read()
+    for name in agents:
+        if f"`{name}`" not in btext:
+            errors.append(f"agent {name}: not listed in docs/agent-brains.md")
+else:
+    errors.append("docs/agent-brains.md is missing")
+if os.path.isdir(KNOWLEDGE):
+    for d in os.listdir(KNOWLEDGE):
+        if os.path.isdir(os.path.join(KNOWLEDGE, d)) and d not in agents:
+            warnings.append(f"knowledge/{d}/ has no matching agent")
 
 orch = os.path.join(AGENTS, "expert-orchestrator.md")
 if os.path.isfile(orch):

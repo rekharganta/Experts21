@@ -4,6 +4,8 @@ The roster of expert agents ("synthetic employees") advising a consultant on ope
 
 **32 agents** (30 experts + orchestrator + meta agent) in 12 domains · **43 method skills** (3 shared by every agent) + 2 entry-point skills (`/ask-experts`, `/improve-team`) · Updated 5 December 2026
 
+Each agent's model, persona (first name, voice, working style) and the reason for its model are in [agent-brains.md](agent-brains.md). Each agent's reference documents live in `knowledge/<agent-name>/`.
+
 ## How to read this
 - **Agents** have an ID, the subagent name (file `.claude/agents/<name>.md`), a one-line job description and the research docs they lean on most (by file number).
 - **Skills** have an ID, a folder name (`.claude/skills/<name>/`) and the list of agents that preload them.

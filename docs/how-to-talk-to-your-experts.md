@@ -135,6 +135,29 @@ The `team-architect` agent makes the change, updates the roster, and runs the te
 
 ---
 
+## 5. Give an expert your documents
+
+Every expert has its own folder, `knowledge/<agent-name>/`, and reads everything in it before answering. The README in each folder lists what belongs there. To make an expert use a document every time, save it there:
+
+| Document | Put it in |
+|---|---|
+| A letter of intent or draft lease | `knowledge/business-lease-attorney/` (and a copy in `knowledge/site-selection-advisor/`) |
+| Contractor bids | `knowledge/cafe-design-buildout-manager/` |
+| Roaster price lists | `knowledge/head-of-coffee/` and `knowledge/supply-chain-procurement-manager/` |
+| Loan offers | `knowledge/funding-capital-advisor/` |
+
+**This repository is public.** Put anything confidential (signed leases, bank statements, IDs, personal data) in `knowledge/<agent-name>/private/`. That subfolder is git-ignored: the agent reads it on your computer, but it is never pushed to GitHub.
+
+For a one-off question you can also attach or paste the document in your message; the orchestrator passes it to the experts who need it.
+
+---
+
+## 6. Meet the team
+
+Each expert has a first name and a personality, and runs on the model that fits its job: opus for strategy, legal and finance judgment, sonnet for most specialist work, haiku for quick lookups. For example, `fpa-analyst` is **Daniel** (precise and dry, on opus) and `competitive-intelligence-analyst` is **Leo** (a quick scout, on haiku). The full list is in [agent-brains.md](agent-brains.md). You still call agents by their agent name, not their first name.
+
+---
+
 ## Good to know
 
 - **Research date:** the experts work from the research in `docs/`, dated 5 December 2026. Ask them to "re-check current prices online" when a number matters.
