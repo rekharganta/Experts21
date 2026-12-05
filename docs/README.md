@@ -16,6 +16,11 @@ Background research for opening an independent specialty coffee shop in Miami, F
 | 6 | Staffing | [06-staffing.md](06-staffing.md) | Roles, wages, training and employment rules |
 | 7 | Marketing | [07-marketing.md](07-marketing.md) | How to get found and win repeat customers |
 | 8 | Risks | [08-risks.md](08-risks.md) | What is most likely to sink the business, and how to reduce it |
+| 9 | Site selection | [09-site-selection.md](09-site-selection.md) | Which neighborhoods fit, what they cost, and how to score sites |
+| 10 | Menu, pricing & supply chain | [10-menu-and-supply-chain.md](10-menu-and-supply-chain.md) | What to sell, what each drink costs, where supplies come from |
+| 11 | Technology | [11-technology.md](11-technology.md) | POS, ordering, loyalty, payroll and accounting systems |
+| 12 | Financing | [12-financing.md](12-financing.md) | SBA loans, equity, capital stack and debt service |
+| — | **Expert roster** | [expert-roster.md](expert-roster.md) | The 30 expert agents, their job descriptions, and the 41 skills they share |
 
 ## Headline findings
 
@@ -26,6 +31,9 @@ Background research for opening an independent specialty coffee shop in Miami, F
 5. **Green coffee is cheaper than a year ago, but still volatile.** Arabica futures were around $2.70–2.80/lb in late November 2026, down about 30% year on year from record highs, with tariffs and Brazil's weather still moving prices.
 6. **Permits run on two tracks.** The state (DBPR food-service license and plan review) and the city/county (Certificate of Use, Business Tax Receipts, DERM, fire) both have to sign off. The City of Miami says the full process can take several months.
 7. **Base-case economics are thin.** In the illustrative model, a 1,200 sq ft café needs about 225 tickets a day at an $8.50 average ticket just to break even.
+8. **Debt service can absorb the base-case profit.** A $250,000 SBA loan over 10 years costs about $40,000 a year, roughly equal to base-case operating profit. Lower rent, owner labor or more traffic is needed.
+9. **The best neighborhoods are the tightest.** Coral Gables/Coconut Grove had 2.2% retail vacancy in Q3 2026; Wynwood rents often outrun its foot traffic.
+10. **Milk and cups cost more than the coffee.** A whole-milk latte costs about $1.21 to make, but about $2.11 with oat milk, so oat milk needs an upcharge.
 
 ## Conventions for agents
 

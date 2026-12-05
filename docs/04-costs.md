@@ -64,7 +64,7 @@ Most leases are **NNN**: the tenant also pays a share of property tax, insurance
 | Base | 250 | $8.50 | $765,000 | $229,500 | $272,832 (36%) | $105,600 (14%) | $112,500 | **$44,568 (6%)** |
 | Strong | 350 | $9.00 | $1,134,000 | $340,200 | $272,832 (24%) | $105,600 (9%) | $149,400 | **$265,968 (23%)** |
 
-**Break-even: about 226 tickets a day at an $8.50 average ticket.** This is before debt service, owner pay and depreciation. Lower rent or an owner-operator working shifts (cutting the GM salary) moves break-even down quickly.
+**Break-even: about 226 tickets a day at an $8.50 average ticket.** This is before debt service (about $40,000 a year on a $250,000 SBA loan; see [12-financing.md](12-financing.md)), owner pay and depreciation. Lower rent or an owner-operator working shifts (cutting the GM salary) moves break-even down quickly.
 
 ## Open questions
 - Real buildout quotes for two or three candidate spaces.
