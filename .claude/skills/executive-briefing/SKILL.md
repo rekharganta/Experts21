@@ -1,6 +1,6 @@
 ---
 name: executive-briefing
-description: Write short, decision-ready memos for the consultant: bottom line first, options and trade-offs, then a recommendation. Use when summarizing for a decision-maker.
+description: "Write short, decision-ready memos for the consultant: bottom line first, options and trade-offs, then a recommendation. Use when summarizing for a decision-maker."
 user-invocable: false
 metadata:
   skill-id: S04

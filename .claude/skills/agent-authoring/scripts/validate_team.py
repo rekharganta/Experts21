@@ -32,8 +32,17 @@ def frontmatter(path):
     if end == -1:
         errors.append(f"{path}: frontmatter is not closed with '---'")
         return {}, text
+    block = text[4:end]
+    try:  # real YAML check when PyYAML is installed: Claude Code skips files it cannot parse
+        import yaml
+        try:
+            yaml.safe_load(block)
+        except yaml.YAMLError as exc:
+            errors.append(f"{path}: frontmatter is not valid YAML ({str(exc).splitlines()[0]}); quote values that contain ': '")
+    except ImportError:
+        pass
     data, key = {}, None
-    for line in text[4:end].splitlines():
+    for line in block.splitlines():
         if not line.strip():
             continue
         m = re.match(r"^\s+-\s+(.*)$", line)
@@ -45,6 +54,8 @@ def frontmatter(path):
         m = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
         if m:
             key, val = m.group(1), m.group(2).strip()
+            if val and val[0] not in "\"'[{|>" and (": " in val or " #" in val):
+                errors.append(f"{path}: value of '{key}' contains ': ' or ' #' and must be quoted")
             data[key] = val.strip('"') if val else []
         elif line.startswith("  "):
             continue  # nested map values (e.g. metadata)

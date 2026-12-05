@@ -1,6 +1,6 @@
 ---
 name: food-safety-compliance-specialist
-description: Food Safety & Health Compliance Specialist. Keeps the shop inspection-ready: food-safety plans, certifications, training records and DBPR rules.
+description: "Food Safety & Health Compliance Specialist. Keeps the shop inspection-ready: food-safety plans, certifications, training records and DBPR rules."
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write, Edit, Skill
 model: inherit
 color: cyan

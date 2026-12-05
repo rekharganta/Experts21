@@ -1,6 +1,6 @@
 ---
 name: florida-food-safety
-description: Apply Florida's food-service rules: manager certification, employee training, plan review and inspections. Use for any food-safety or licensing question.
+description: "Apply Florida's food-service rules: manager certification, employee training, plan review and inspections. Use for any food-safety or licensing question."
 user-invocable: false
 metadata:
   skill-id: S23

@@ -16,7 +16,7 @@ Adding a new expert; improving an agent's prompt, tools or skills; fixing a brok
 ## Method
 1. Read the official guide (https://code.claude.com/docs/en/sub-agents) if anything here may be out of date.
 2. File: `.claude/agents/<name>.md`, YAML frontmatter between `---` lines, then the system prompt.
-3. Required: `name` (lowercase-hyphen, unique, no `:`) and `description` (short; say when to use it). Optional used here: `tools`, `model: inherit`, `skills` (list of skill folder names to preload; max 32), `color`, `memory`.
+3. Required: `name` (lowercase-hyphen, unique, no `:`) and `description` (short; say when to use it; wrap it in double quotes if it contains `: `, or the YAML is invalid and Claude Code skips the agent). Optional used here: `tools`, `model: inherit`, `skills` (list of skill folder names to preload; max 32), `color`, `memory`.
 4. Only give `Agent` in tools to agents that must delegate (orchestrator); experts should not spawn subagents.
 5. Every skill listed under `skills:` must exist in `.claude/skills/<name>/SKILL.md` and must not set `disable-model-invocation: true`.
 6. Follow the team template: Role, Mission, Responsibilities, Key docs, How you work, Output format, Work with (handoffs), Boundaries.

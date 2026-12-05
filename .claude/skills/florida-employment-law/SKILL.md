@@ -1,6 +1,6 @@
 ---
 name: florida-employment-law
-description: Apply Florida and federal employment rules: minimum and tipped wage, E-Verify, I-9, workers' comp, child labor, tip pooling. Use for hiring and pay questions.
+description: "Apply Florida and federal employment rules: minimum and tipped wage, E-Verify, I-9, workers' comp, child labor, tip pooling. Use for hiring and pay questions."
 user-invocable: false
 metadata:
   skill-id: S25
