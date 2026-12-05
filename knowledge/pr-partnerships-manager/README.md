@@ -1,6 +1,6 @@
 # Knowledge folder: PR & Community Partnerships Manager
 
-This is the reference shelf for the `pr-partnerships-manager` agent (Gabriela). The agent reads **every file in this folder** before it answers, so put documents here that this expert should always take into account.
+This is the reference shelf for the `pr-partnerships-manager` agent (Gabriela). Before it answers, the agent checks this folder and reads **only the files relevant to the question**, so give files clear names that say what they are.
 
 ## What belongs here
 - Press contacts and past coverage
@@ -14,6 +14,7 @@ This is the reference shelf for the `pr-partnerships-manager` agent (Gabriela). 
 - **Confidential documents** (signed leases, bank statements, IDs, personal data, insurance policies): this repository is **public**, so put them in `knowledge/pr-partnerships-manager/private/`. That subfolder is git-ignored: the agent still reads it on your computer, but it is never pushed to GitHub.
 
 ## Tips
-- Markdown, text, CSV and PDF work best. Start file names with a date so the newest is obvious, e.g. `2026-12-10-loi-coral-gables.pdf`.
+- The agent picks files by name, so name them clearly: date first, then what it is and which site or vendor, e.g. `2026-12-10-loi-coral-gables.pdf`.
+- Markdown, text, CSV and PDF work best.
 - Keep files focused. A short summary note next to a long PDF helps the agent find what matters.
 - Remove files that are out of date, or note in the file name that they are superseded.

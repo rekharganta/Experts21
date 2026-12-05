@@ -137,7 +137,7 @@ The `team-architect` agent makes the change, updates the roster, and runs the te
 
 ## 5. Give an expert your documents
 
-Every expert has its own folder, `knowledge/<agent-name>/`, and reads everything in it before answering. The README in each folder lists what belongs there. To make an expert use a document every time, save it there:
+Every expert has its own folder, `knowledge/<agent-name>/`. Before answering, it checks the folder and reads only the files relevant to the question, so give files clear names (e.g. `2026-12-10-loi-coral-gables.pdf`). The README in each folder lists what belongs there. To keep a document available to an expert, save it there:
 
 | Document | Put it in |
 |---|---|

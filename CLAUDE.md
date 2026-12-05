@@ -10,7 +10,7 @@ This project is a team of **32 Claude Code subagents** ("synthetic employees") t
 | `docs/expert-roster.md` | The source of truth for the team: every agent, every skill, and which agents use which skills. |
 | `.claude/agents/` | One file per subagent (30 experts + `expert-orchestrator` + `team-architect`). |
 | `.claude/skills/` | 43 method skills preloaded into agents, plus two entry points: `/ask-experts` and `/improve-team`. |
-| `knowledge/<agent-name>/` | Each agent's own reference shelf. The agent reads every file here before answering; the README in each folder says what belongs there. Put confidential files in `knowledge/<agent-name>/private/`, which is git-ignored because this repo is public. |
+| `knowledge/<agent-name>/` | Each agent's own reference shelf. Before answering, the agent checks this folder and reads only the files relevant to the question; the README in each folder says what belongs there. Put confidential files in `knowledge/<agent-name>/private/`, which is git-ignored because this repo is public. |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its persona: first name, voice and working style. |
 | `outputs/<agent-name>/` | Where agents save deliverables (models, memos, checklists) when asked to produce files. |
 | `.claude/agent-memory/` | Created automatically when the orchestrator or team-architect saves lessons (project-scoped memory). |
@@ -54,7 +54,7 @@ One-line job descriptions and the full skill map are in `docs/expert-roster.md`.
 
 ## How the pieces fit
 - Each agent's frontmatter lists its skills under `skills:`. Claude Code preloads the full text of those skills when the agent starts. Skills are shared: e.g. `financial-modeling` is used by 7 agents.
-- Every agent reads its `knowledge/<agent-name>/` folder before answering, then `docs/`.
+- Every agent checks its `knowledge/<agent-name>/` folder before answering and reads only the files relevant to the question, then `docs/`.
 - Each agent sets its own `model:`: opus for deep strategy, legal and finance judgment (10 agents), sonnet for most specialist work (20), haiku for fast, simple lookups (2). A subagent runs on its own model, not the caller's.
 - Every agent has a persona (first name, voice, working style) that shapes tone only, never accuracy or format.
 - Every agent preloads three foundation skills: `project-docs-retrieval`, `web-research-citations` and `assumption-logging`.

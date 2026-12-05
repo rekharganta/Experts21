@@ -58,4 +58,4 @@ Notes:
 - **Persona:** edit the `## Persona` section of the same file and the table above.
 - Or ask the team architect: `/improve-team make the red-team-reviewer run on sonnet`. It updates the agent, this page and the roster, then runs the validator.
 
-Every agent also reads its own `knowledge/<agent>/` folder before answering; see [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md#5-give-an-expert-your-documents).
+Every agent also checks its own `knowledge/<agent>/` folder before answering and reads only the files relevant to the question; see [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md#5-give-an-expert-your-documents).
