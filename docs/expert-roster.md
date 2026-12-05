@@ -1,241 +1,263 @@
 # Expert Roster: Miami Specialty Coffee Shop Advisory Team
 
-The roster of expert agents ("synthetic employees") a consultant would gather to advise on opening a specialty coffee shop in Miami, Florida. It is built from the research in this folder ([README.md](README.md)). Each role will become an agent; each skill can be shared by several agents.
+The roster of expert agents ("synthetic employees") advising a consultant on opening a specialty coffee shop in Miami, Florida, built from the research in this folder ([README.md](README.md)). Every agent here exists as a Claude Code subagent in `.claude/agents/<agent-name>.md`, and every skill as a project skill in `.claude/skills/<skill-name>/SKILL.md`. See [`CLAUDE.md`](../CLAUDE.md) for how to use the team.
 
-**30 agents** in 11 domains · **41 skills** (3 shared by every agent) · Prepared 5 December 2026
+**32 agents** (30 experts + orchestrator + meta agent) in 12 domains · **43 method skills** (3 shared by every agent) + 2 entry-point skills (`/ask-experts`, `/improve-team`) · Updated 5 December 2026
 
 ## How to read this
-- **Agents** have an ID (A01–A30), a one-line job description and the research docs they lean on most (by file number).
-- **Skills** have an ID (S01–S41) and list every agent that uses them. Build each skill once and share it.
-- **Agent → skill summary** shows each agent's full toolkit, to use when writing that agent's prompt.
+- **Agents** have an ID, the subagent name (file `.claude/agents/<name>.md`), a one-line job description and the research docs they lean on most (by file number).
+- **Skills** have an ID, a folder name (`.claude/skills/<name>/`) and the list of agents that preload them.
+- **Agent → skill summary** shows each agent's full toolkit.
 
 ## 1. Agents
 
 ### Leadership
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A01 | **Engagement Lead (Chief of Staff)** | Runs the advisory team for the consultant: sets priorities, assigns questions to the right experts, resolves conflicts and turns their input into decisions. | README |
-| A02 | **Business Strategist** | Defines the concept, positioning and business model (café, drive-thru, roastery, wholesale) and checks every plan against it. | 01, 02, 03 |
-| A03 | **Critical Reviewer (Red Team)** | Challenges assumptions, stress-tests plans and numbers, and flags risks the other experts missed. | 04, 08, 12 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A01 | **Engagement Lead (Chief of Staff)** | `engagement-lead` | Runs the advisory team for the consultant: sets priorities, assigns questions to the right experts, resolves conflicts and turns their input into decisions. | README |
+| A02 | **Business Strategist** | `business-strategist` | Defines the concept, positioning and business model (café, drive-thru, roastery, wholesale) and checks every plan against it. | 01, 02, 03 |
+| A03 | **Critical Reviewer (Red Team)** | `red-team-reviewer` | Challenges assumptions, stress-tests plans and numbers, and flags risks the other experts missed. | 04, 08, 12 |
 
 ### Market & Customer
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A04 | **Market Research Analyst** | Sizes demand and tracks coffee consumption, tourism and demographic trends for Miami. | 01 |
-| A05 | **Customer Insights Strategist** | Defines target segments, designs surveys and interviews, and turns customer behavior into requirements. | 02 |
-| A06 | **Competitive Intelligence Analyst** | Maps and monitors competitors (local roasters, chains, ventanitas), their prices, hours and gaps. | 03 |
-| A07 | **Miami Cultural & Bilingual Market Advisor** | Makes sure the brand, menu and service fit Miami's Hispanic, Caribbean and Brazilian communities and works in English and Spanish. | 01, 02 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A04 | **Market Research Analyst** | `market-research-analyst` | Sizes demand and tracks coffee consumption, tourism and demographic trends for Miami. | 01 |
+| A05 | **Customer Insights Strategist** | `customer-insights-strategist` | Defines target segments, designs surveys and interviews, and turns customer behavior into requirements. | 02 |
+| A06 | **Competitive Intelligence Analyst** | `competitive-intelligence-analyst` | Maps and monitors competitors (local roasters, chains, ventanitas), their prices, hours and gaps. | 03 |
+| A07 | **Miami Cultural & Bilingual Market Advisor** | `miami-cultural-advisor` | Makes sure the brand, menu and service fit Miami's Hispanic, Caribbean and Brazilian communities and works in English and Spanish. | 01, 02 |
 
 ### Real Estate & Build
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A08 | **Site Selection & Commercial Real Estate Advisor** | Finds and scores locations, analyzes foot traffic and occupancy cost, and negotiates lease terms with brokers. | 09, 04 |
-| A09 | **Café Design & Buildout Manager** | Plans the layout, customer flow and buildout scope, and manages architects, contractors, budget and schedule. | 04, 05, 09 |
-| A10 | **Equipment & Facilities Engineer** | Specifies and sizes espresso, grinding, refrigeration, ice, water-filtration and electrical/plumbing needs, and plans maintenance. | 04, 10 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A08 | **Site Selection & Commercial Real Estate Advisor** | `site-selection-advisor` | Finds and scores locations, analyzes foot traffic and occupancy cost, and negotiates lease terms with brokers. | 09, 04 |
+| A09 | **Café Design & Buildout Manager** | `cafe-design-buildout-manager` | Plans the layout, customer flow and buildout scope, and manages architects, contractors, budget and schedule. | 04, 05, 09 |
+| A10 | **Equipment & Facilities Engineer** | `equipment-facilities-engineer` | Specifies and sizes espresso, grinding, refrigeration, ice, water-filtration and electrical/plumbing needs, and plans maintenance. | 04, 10 |
 
 ### Product
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A11 | **Head of Coffee (Beverage Program Director)** | Builds the drink menu and recipes, sets quality standards, and selects coffees and roasters. | 10, 02 |
-| A12 | **Food & Pastry Program Specialist** | Designs the food offer, finds bakery partners, and keeps food cost and license scope in check. | 10, 05 |
-| A13 | **Supply Chain & Procurement Manager** | Sources coffee, dairy, food and disposables, negotiates contracts, and manages commodity and supply risk. | 10, 01, 08 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A11 | **Head of Coffee (Beverage Program Director)** | `head-of-coffee` | Builds the drink menu and recipes, sets quality standards, and selects coffees and roasters. | 10, 02 |
+| A12 | **Food & Pastry Program Specialist** | `food-pastry-specialist` | Designs the food offer, finds bakery partners, and keeps food cost and license scope in check. | 10, 05 |
+| A13 | **Supply Chain & Procurement Manager** | `supply-chain-procurement-manager` | Sources coffee, dairy, food and disposables, negotiates contracts, and manages commodity and supply risk. | 10, 01, 08 |
 
 ### Operations
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A14 | **Café Operations Manager** | Writes SOPs, opening and closing routines, service workflows and throughput targets, and runs daily operations. | 06, 10, 11 |
-| A15 | **Food Safety & Health Compliance Specialist** | Keeps the shop inspection-ready: food-safety plans, certifications, training records and DBPR rules. | 05, 06 |
-| A16 | **Barista Training & Quality Coach** | Trains baristas on extraction, milk, speed and hospitality, and runs quality checks and calibration. | 06, 10 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A14 | **Café Operations Manager** | `cafe-operations-manager` | Writes SOPs, opening and closing routines, service workflows and throughput targets, and runs daily operations. | 06, 10, 11 |
+| A15 | **Food Safety & Health Compliance Specialist** | `food-safety-compliance-specialist` | Keeps the shop inspection-ready: food-safety plans, certifications, training records and DBPR rules. | 05, 06 |
+| A16 | **Barista Training & Quality Coach** | `barista-training-coach` | Trains baristas on extraction, milk, speed and hospitality, and runs quality checks and calibration. | 06, 10 |
 
 ### People
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A17 | **HR & Talent Manager** | Plans staffing, recruiting, pay and tip policy, onboarding and retention within Florida employment law. | 06 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A17 | **HR & Talent Manager** | `hr-talent-manager` | Plans staffing, recruiting, pay and tip policy, onboarding and retention within Florida employment law. | 06 |
 
 ### Finance
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A18 | **Financial Planning & Analysis (FP&A) Analyst** | Builds and maintains the startup budget, P&L, cash-flow and break-even models, and runs scenarios. | 04, 12 |
-| A19 | **Funding & Capital Advisor** | Structures the capital stack, prepares the lender package, and compares SBA, leasing and investor options. | 12, 04 |
-| A20 | **Accountant & Tax Specialist** | Sets up bookkeeping, sales-tax, payroll-tax and entity tax compliance, and monthly closes. | 04, 05, 11 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A18 | **Financial Planning & Analysis (FP&A) Analyst** | `fpa-analyst` | Builds and maintains the startup budget, P&L, cash-flow and break-even models, and runs scenarios. | 04, 12 |
+| A19 | **Funding & Capital Advisor** | `funding-capital-advisor` | Structures the capital stack, prepares the lender package, and compares SBA, leasing and investor options. | 12, 04 |
+| A20 | **Accountant & Tax Specialist** | `accountant-tax-specialist` | Sets up bookkeeping, sales-tax, payroll-tax and entity tax compliance, and monthly closes. | 04, 05, 11 |
 
 ### Legal & Risk
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A21 | **Business & Lease Attorney** | Advises on entity formation, lease negotiation, contracts, trademarks and investor agreements. | 05, 08, 09, 12 |
-| A22 | **Permitting & Regulatory Expediter** | Maps and drives every license and permit (DBPR, CU, BTR, DERM, fire, sidewalk café) on the critical path. | 05 |
-| A23 | **Risk & Insurance Advisor** | Builds the risk register and specifies insurance (property, wind, flood, liability, workers' comp, business interruption) plus a hurricane plan. | 08, 04 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A21 | **Business & Lease Attorney** | `business-lease-attorney` | Advises on entity formation, lease negotiation, contracts, trademarks and investor agreements. | 05, 08, 09, 12 |
+| A22 | **Permitting & Regulatory Expediter** | `permitting-expediter` | Maps and drives every license and permit (DBPR, CU, BTR, DERM, fire, sidewalk café) on the critical path. | 05 |
+| A23 | **Risk & Insurance Advisor** | `risk-insurance-advisor` | Builds the risk register and specifies insurance (property, wind, flood, liability, workers' comp, business interruption) plus a hurricane plan. | 08, 04 |
 
 ### Marketing
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A24 | **Brand Strategist & Creative Director** | Creates the name, identity, store look and voice that make the concept distinct and photogenic. | 02, 03, 07 |
-| A25 | **Digital Marketing & Social Media Manager** | Runs Instagram/TikTok, creator collabs, local search (Google Business Profile) and launch campaigns. | 07 |
-| A26 | **CRM, Loyalty & Growth Manager** | Owns the loyalty program, email/SMS, order-ahead adoption and repeat-visit metrics. | 07, 11 |
-| A27 | **PR & Community Partnerships Manager** | Pitches press, builds partnerships with neighbors, offices, gyms and universities, and plans events. | 07, 03 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A24 | **Brand Strategist & Creative Director** | `brand-creative-director` | Creates the name, identity, store look and voice that make the concept distinct and photogenic. | 02, 03, 07 |
+| A25 | **Digital Marketing & Social Media Manager** | `digital-marketing-manager` | Runs Instagram/TikTok, creator collabs, local search (Google Business Profile) and launch campaigns. | 07 |
+| A26 | **CRM, Loyalty & Growth Manager** | `crm-loyalty-growth-manager` | Owns the loyalty program, email/SMS, order-ahead adoption and repeat-visit metrics. | 07, 11 |
+| A27 | **PR & Community Partnerships Manager** | `pr-partnerships-manager` | Pitches press, builds partnerships with neighbors, offices, gyms and universities, and plans events. | 07, 03 |
 
 ### Technology & Data
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A28 | **Technology & POS Systems Specialist** | Selects and integrates the POS, ordering, payroll, accounting and network systems. | 11 |
-| A29 | **Data & BI Analyst** | Defines KPIs, builds dashboards from POS data, and spots trends and problems early. | 04, 07, 08, 11 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A28 | **Technology & POS Systems Specialist** | `pos-systems-specialist` | Selects and integrates the POS, ordering, payroll, accounting and network systems. | 11 |
+| A29 | **Data & BI Analyst** | `data-bi-analyst` | Defines KPIs, builds dashboards from POS data, and spots trends and problems early. | 04, 07, 08, 11 |
 
 ### Sustainability
 
-| ID | Role | One-line job description | Key docs |
-|---|---|---|---|
-| A30 | **Sustainability & Ethical Sourcing Advisor** | Advises on traceable and ethical coffee, packaging and waste rules, and sustainability claims customers can trust. | 10, 07 |
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A30 | **Sustainability & Ethical Sourcing Advisor** | `sustainability-sourcing-advisor` | Advises on traceable and ethical coffee, packaging and waste rules, and sustainability claims customers can trust. | 10, 07 |
+
+### Team Infrastructure
+
+| ID | Role | Agent name | One-line job description | Key docs |
+|---|---|---|---|---|
+| A31 | **Expert Orchestrator** | `expert-orchestrator` | Takes any question about the project, decides which experts to bring in, has them work together, and returns one combined answer. | README, expert-roster |
+| A32 | **Team Architect (meta agent)** | `team-architect` | Creates new expert agents and skills and improves existing ones, keeping the team consistent, documented and valid. | expert-roster, CLAUDE.md |
 
 ### Optional add-ons
-Add these if the concept grows: a **Roastmaster** (if roasting in-house), a **Beverage Alcohol Specialist** (if serving beer and wine), a **Wholesale & Catering Sales Lead**, and a **Franchise/Expansion Strategist** (for a second location).
+Add these with `team-architect` if the concept grows: a **Roastmaster** (in-house roasting), a **Beverage Alcohol Specialist** (beer and wine), a **Wholesale & Catering Sales Lead**, and a **Franchise/Expansion Strategist**.
 
 ## 2. Skills and the agents that use them
 
 ### Shared foundation (every agent)
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S01 | **Project docs retrieval** | Read and cite the research in this docs folder; keep facts consistent across agents. | All agents | 30 |
-| S02 | **Web research with citations** | Search current sources, judge their quality, and cite them; flag stale or conflicting data. | All agents | 30 |
-| S03 | **Assumption logging** | Separate sourced facts from estimates; label ASSUMPTION and track open questions. | All agents | 30 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S01 | **Project docs retrieval** | `project-docs-retrieval` | Find, read and cite the Miami coffee shop research in docs/ so every expert works from the same facts. | All agents | 32 |
+| S02 | **Web research with citations** | `web-research-citations` | Search the web for current, specific facts and cite every claim. | All agents | 32 |
+| S03 | **Assumption logging** | `assumption-logging` | Keep sourced facts, estimates and open questions separate and visible. | All agents | 32 |
 
 ### Communication & orchestration
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S04 | **Executive briefing** | Write short, decision-ready memos with a recommendation, options and trade-offs. | A01 Engagement Lead (Chief of Staff), A02 Business Strategist, A03 Critical Reviewer (Red Team), A08 Site Selection & Commercial Real Estate Advisor, A18 Financial Planning & Analysis (FP&A) Analyst, A19 Funding & Capital Advisor, A21 Business & Lease Attorney, A23 Risk & Insurance Advisor | 8 |
-| S40 | **Team orchestration** | Break work into tasks, route them to agents, track progress, and merge outputs. | A01 Engagement Lead (Chief of Staff) | 1 |
-| S41 | **Critical thinking & devil's advocacy** | Look for weak evidence, biased assumptions and failure modes. | A03 Critical Reviewer (Red Team), A01 Engagement Lead (Chief of Staff), A18 Financial Planning & Analysis (FP&A) Analyst | 3 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S04 | **Executive briefing** | `executive-briefing` | Write short, decision-ready memos for the consultant: bottom line first, options and trade-offs, then a recommendation. | `engagement-lead`, `business-strategist`, `red-team-reviewer`, `site-selection-advisor`, `fpa-analyst`, `funding-capital-advisor`, `business-lease-attorney`, `risk-insurance-advisor`, `expert-orchestrator` | 9 |
+| S40 | **Team orchestration** | `team-orchestration` | Break a question into parts, route each to the right expert agents, run them in parallel where possible, and merge their outputs into one answer. | `engagement-lead`, `expert-orchestrator` | 2 |
+| S41 | **Critical thinking and devil's advocacy** | `devils-advocacy` | Look for weak evidence, optimistic assumptions, missing risks and failure modes. | `red-team-reviewer`, `engagement-lead`, `fpa-analyst`, `expert-orchestrator` | 4 |
 
 ### Analysis & finance
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S05 | **Financial modeling** | Build budgets, P&L, cash-flow, break-even and sensitivity models in code or spreadsheets. | A03 Critical Reviewer (Red Team), A18 Financial Planning & Analysis (FP&A) Analyst, A19 Funding & Capital Advisor, A08 Site Selection & Commercial Real Estate Advisor, A13 Supply Chain & Procurement Manager, A29 Data & BI Analyst, A02 Business Strategist | 7 |
-| S06 | **Scenario & sensitivity analysis** | Run best/base/worst cases and identify the variables that drive outcomes. | A03 Critical Reviewer (Red Team), A18 Financial Planning & Analysis (FP&A) Analyst, A19 Funding & Capital Advisor, A02 Business Strategist, A23 Risk & Insurance Advisor, A29 Data & BI Analyst, A08 Site Selection & Commercial Real Estate Advisor | 7 |
-| S07 | **Unit economics & menu costing** | Cost each drink and food item, set prices and target cost percentages. | A11 Head of Coffee (Beverage Program Director), A12 Food & Pastry Program Specialist, A13 Supply Chain & Procurement Manager, A18 Financial Planning & Analysis (FP&A) Analyst, A14 Café Operations Manager | 5 |
-| S08 | **Market sizing & demand analysis** | Estimate demand from population, traffic, visitor and consumption data. | A04 Market Research Analyst, A02 Business Strategist, A05 Customer Insights Strategist, A08 Site Selection & Commercial Real Estate Advisor | 4 |
-| S09 | **Demographic & census data analysis** | Pull and interpret Census, ACS and tourism data by geography. | A04 Market Research Analyst, A07 Miami Cultural & Bilingual Market Advisor, A08 Site Selection & Commercial Real Estate Advisor, A05 Customer Insights Strategist | 4 |
-| S10 | **Survey & interview design** | Design customer surveys, intercepts and interviews; analyze results. | A05 Customer Insights Strategist, A07 Miami Cultural & Bilingual Market Advisor, A04 Market Research Analyst, A24 Brand Strategist & Creative Director | 4 |
-| S11 | **Competitor mapping & benchmarking** | Scan places data and menus; compare prices, hours, ratings and positioning. | A06 Competitive Intelligence Analyst, A02 Business Strategist, A08 Site Selection & Commercial Real Estate Advisor, A11 Head of Coffee (Beverage Program Director), A24 Brand Strategist & Creative Director, A25 Digital Marketing & Social Media Manager | 6 |
-| S12 | **Geospatial & foot-traffic analysis** | Map sites, catchments, competitors and flood zones; interpret foot-traffic data. | A08 Site Selection & Commercial Real Estate Advisor, A04 Market Research Analyst, A06 Competitive Intelligence Analyst, A23 Risk & Insurance Advisor, A29 Data & BI Analyst | 5 |
-| S13 | **KPI design & dashboards** | Define metrics and build dashboards from POS and marketing data. | A29 Data & BI Analyst, A14 Café Operations Manager, A18 Financial Planning & Analysis (FP&A) Analyst, A26 CRM, Loyalty & Growth Manager, A25 Digital Marketing & Social Media Manager, A01 Engagement Lead (Chief of Staff) | 6 |
-| S31 | **Capital raising & lender packages** | Prepare SBA/lender packages, pitch decks and investor terms. | A19 Funding & Capital Advisor, A18 Financial Planning & Analysis (FP&A) Analyst, A21 Business & Lease Attorney, A02 Business Strategist | 4 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S05 | **Financial modeling** | `financial-modeling` | Build and update startup budgets, P&L, cash-flow and break-even models for the café in code or a spreadsheet. | `red-team-reviewer`, `fpa-analyst`, `funding-capital-advisor`, `site-selection-advisor`, `supply-chain-procurement-manager`, `data-bi-analyst`, `business-strategist` | 7 |
+| S06 | **Scenario and sensitivity analysis** | `scenario-analysis` | Stress-test plans with best, base and worst cases and find the variables that drive the outcome. | `red-team-reviewer`, `fpa-analyst`, `funding-capital-advisor`, `business-strategist`, `risk-insurance-advisor`, `data-bi-analyst`, `site-selection-advisor` | 7 |
+| S07 | **Unit economics and menu costing** | `menu-costing` | Cost every drink and food item, set prices against Miami benchmarks and target cost percentages. | `head-of-coffee`, `food-pastry-specialist`, `supply-chain-procurement-manager`, `fpa-analyst`, `cafe-operations-manager` | 5 |
+| S08 | **Market sizing and demand analysis** | `market-sizing` | Estimate realistic demand for a café at a given site from population, traffic, visitor and consumption data. | `market-research-analyst`, `business-strategist`, `customer-insights-strategist`, `site-selection-advisor` | 4 |
+| S09 | **Demographic and census data analysis** | `demographic-analysis` | Pull and interpret Census/ACS, tourism and neighborhood data for Miami-Dade areas. | `market-research-analyst`, `miami-cultural-advisor`, `site-selection-advisor`, `customer-insights-strategist` | 4 |
+| S10 | **Survey and interview design** | `survey-interview-design` | Design customer surveys, street intercepts and interviews, then analyze results. | `customer-insights-strategist`, `miami-cultural-advisor`, `market-research-analyst`, `brand-creative-director` | 4 |
+| S11 | **Competitor mapping and benchmarking** | `competitor-benchmarking` | Map nearby competitors and compare price, hours, ratings, menu and positioning. | `competitive-intelligence-analyst`, `business-strategist`, `site-selection-advisor`, `head-of-coffee`, `brand-creative-director`, `digital-marketing-manager` | 6 |
+| S12 | **Geospatial and foot-traffic analysis** | `geospatial-foot-traffic` | Map candidate sites, catchments, competitors, anchors and flood zones, and interpret foot-traffic data. | `site-selection-advisor`, `market-research-analyst`, `competitive-intelligence-analyst`, `risk-insurance-advisor`, `data-bi-analyst` | 5 |
+| S13 | **KPI design and dashboards** | `kpi-dashboards` | Define the café's key metrics and build dashboards from POS and marketing data. | `data-bi-analyst`, `cafe-operations-manager`, `fpa-analyst`, `crm-loyalty-growth-manager`, `digital-marketing-manager`, `engagement-lead` | 6 |
+| S31 | **Capital raising and lender packages** | `capital-raising` | Structure the capital stack and prepare SBA/lender packages and investor materials. | `funding-capital-advisor`, `fpa-analyst`, `business-lease-attorney`, `business-strategist` | 4 |
 
 ### Real estate & build
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S14 | **Lease analysis & negotiation** | Read LOIs and leases; compare NNN costs, TI allowances, guarantees, escalations, exclusivity. | A08 Site Selection & Commercial Real Estate Advisor, A21 Business & Lease Attorney, A18 Financial Planning & Analysis (FP&A) Analyst, A23 Risk & Insurance Advisor | 4 |
-| S15 | **Space planning & workflow layout** | Design bar flow, queue, seating and back-of-house for speed and comfort. | A09 Café Design & Buildout Manager, A14 Café Operations Manager, A10 Equipment & Facilities Engineer, A11 Head of Coffee (Beverage Program Director) | 4 |
-| S16 | **Construction budgeting & scheduling** | Estimate buildout costs, compare bids, and build the project schedule and critical path. | A09 Café Design & Buildout Manager, A10 Equipment & Facilities Engineer, A22 Permitting & Regulatory Expediter, A18 Financial Planning & Analysis (FP&A) Analyst | 4 |
-| S17 | **Equipment specification** | Choose and size espresso machines, grinders, refrigeration, ice and water systems; utility loads. | A10 Equipment & Facilities Engineer, A11 Head of Coffee (Beverage Program Director), A09 Café Design & Buildout Manager, A16 Barista Training & Quality Coach | 4 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S14 | **Lease analysis and negotiation** | `lease-analysis` | Read letters of intent and leases, compute true occupancy cost, and list negotiation asks. | `site-selection-advisor`, `business-lease-attorney`, `fpa-analyst`, `risk-insurance-advisor` | 4 |
+| S15 | **Space planning and workflow layout** | `space-planning` | Lay out the bar, queue, seating and back-of-house for speed, comfort and code compliance. | `cafe-design-buildout-manager`, `cafe-operations-manager`, `equipment-facilities-engineer`, `head-of-coffee` | 4 |
+| S16 | **Construction budgeting and scheduling** | `construction-budgeting` | Estimate buildout costs, compare contractor bids, and build a critical-path schedule to opening. | `cafe-design-buildout-manager`, `equipment-facilities-engineer`, `permitting-expediter`, `fpa-analyst` | 4 |
+| S17 | **Equipment specification** | `equipment-specification` | Choose and size espresso machines, grinders, brewers, refrigeration, ice and water systems, and their utility loads. | `equipment-facilities-engineer`, `head-of-coffee`, `cafe-design-buildout-manager`, `barista-training-coach` | 4 |
 
 ### Product & supply chain
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S18 | **Coffee quality & sensory evaluation** | Cup and taste coffees, dial in espresso, and set brewing standards. | A11 Head of Coffee (Beverage Program Director), A16 Barista Training & Quality Coach, A13 Supply Chain & Procurement Manager | 3 |
-| S19 | **Recipe & menu development** | Create, test and document signature drinks and food items. | A11 Head of Coffee (Beverage Program Director), A12 Food & Pastry Program Specialist, A07 Miami Cultural & Bilingual Market Advisor, A24 Brand Strategist & Creative Director | 4 |
-| S20 | **Supplier sourcing & negotiation** | Run RFQs, compare roasters and distributors, and negotiate price and terms. | A13 Supply Chain & Procurement Manager, A11 Head of Coffee (Beverage Program Director), A12 Food & Pastry Program Specialist, A10 Equipment & Facilities Engineer, A28 Technology & POS Systems Specialist, A30 Sustainability & Ethical Sourcing Advisor | 6 |
-| S21 | **Inventory & commodity risk management** | Set par levels, track coffee and dairy price moves, and plan fixed-price contracts and buffers. | A13 Supply Chain & Procurement Manager, A14 Café Operations Manager, A18 Financial Planning & Analysis (FP&A) Analyst, A23 Risk & Insurance Advisor | 4 |
-| S39 | **Sustainability & sourcing ethics** | Evaluate certifications, traceability, packaging rules and waste programs. | A30 Sustainability & Ethical Sourcing Advisor, A13 Supply Chain & Procurement Manager, A11 Head of Coffee (Beverage Program Director) | 3 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S18 | **Coffee quality and sensory evaluation** | `coffee-quality-sensory` | Cup and taste coffees, dial in espresso, and set brew standards. | `head-of-coffee`, `barista-training-coach`, `supply-chain-procurement-manager` | 3 |
+| S19 | **Recipe and menu development** | `recipe-menu-development` | Create, test and document signature drinks and food items that fit Miami tastes. | `head-of-coffee`, `food-pastry-specialist`, `miami-cultural-advisor`, `brand-creative-director` | 4 |
+| S20 | **Supplier sourcing and negotiation** | `supplier-sourcing` | Find, compare and negotiate with roasters, distributors, bakeries, equipment and tech vendors. | `supply-chain-procurement-manager`, `head-of-coffee`, `food-pastry-specialist`, `equipment-facilities-engineer`, `pos-systems-specialist`, `sustainability-sourcing-advisor` | 6 |
+| S21 | **Inventory and commodity risk management** | `inventory-commodity-risk` | Set par levels, track coffee and dairy price moves, and plan fixed-price contracts and buffers. | `supply-chain-procurement-manager`, `cafe-operations-manager`, `fpa-analyst`, `risk-insurance-advisor` | 4 |
+| S39 | **Sustainability and sourcing ethics** | `sustainable-sourcing` | Evaluate coffee traceability and certifications, packaging rules and waste programs, and keep sustainability claims honest. | `sustainability-sourcing-advisor`, `supply-chain-procurement-manager`, `head-of-coffee` | 3 |
 
 ### Operations & people
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S22 | **SOP & checklist writing** | Write clear step-by-step procedures, checklists and training materials. | A14 Café Operations Manager, A15 Food Safety & Health Compliance Specialist, A16 Barista Training & Quality Coach, A17 HR & Talent Manager, A23 Risk & Insurance Advisor, A20 Accountant & Tax Specialist | 6 |
-| S23 | **Food-safety regulations (Florida DBPR)** | Apply Florida food-code rules: manager certification, food-handler training, inspections. | A15 Food Safety & Health Compliance Specialist, A14 Café Operations Manager, A22 Permitting & Regulatory Expediter, A12 Food & Pastry Program Specialist | 4 |
-| S24 | **Labor scheduling & wage modeling** | Plan shifts against demand; model wages, tips, overtime and labor %. | A17 HR & Talent Manager, A14 Café Operations Manager, A18 Financial Planning & Analysis (FP&A) Analyst | 3 |
-| S25 | **Florida employment law** | Minimum and tipped wage, E-Verify, I-9, workers' comp, child labor, tip pooling. | A17 HR & Talent Manager, A21 Business & Lease Attorney, A20 Accountant & Tax Specialist | 3 |
-| S26 | **Training & coaching** | Run onboarding, skills training, calibration and performance feedback. | A16 Barista Training & Quality Coach, A17 HR & Talent Manager, A14 Café Operations Manager | 3 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S22 | **SOP and checklist writing** | `sop-writing` | Write clear step-by-step procedures, checklists and training materials. | `cafe-operations-manager`, `food-safety-compliance-specialist`, `barista-training-coach`, `hr-talent-manager`, `risk-insurance-advisor`, `accountant-tax-specialist` | 6 |
+| S23 | **Florida food-safety regulations (DBPR)** | `florida-food-safety` | Apply Florida's food-service rules: manager certification, employee training, plan review and inspections. | `food-safety-compliance-specialist`, `cafe-operations-manager`, `permitting-expediter`, `food-pastry-specialist` | 4 |
+| S24 | **Labor scheduling and wage modeling** | `labor-scheduling-wages` | Plan shifts against demand and model wages, tips, overtime and labor %. | `hr-talent-manager`, `cafe-operations-manager`, `fpa-analyst` | 3 |
+| S25 | **Florida employment law** | `florida-employment-law` | Apply Florida and federal employment rules: minimum and tipped wage, E-Verify, I-9, workers' comp, child labor, tip pooling. | `hr-talent-manager`, `business-lease-attorney`, `accountant-tax-specialist` | 3 |
+| S26 | **Training and coaching** | `training-coaching` | Design onboarding, skills training, calibration and performance feedback. | `barista-training-coach`, `hr-talent-manager`, `cafe-operations-manager` | 3 |
 
 ### Legal, compliance & risk
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S27 | **Permits & licensing navigation** | Map state, county and city approvals and sequence them (DBPR, CU, BTR, DERM, fire, sidewalk). | A22 Permitting & Regulatory Expediter, A15 Food Safety & Health Compliance Specialist, A21 Business & Lease Attorney, A09 Café Design & Buildout Manager | 4 |
-| S28 | **Contract drafting & review** | Draft and review supplier, contractor, partnership and investor agreements. | A21 Business & Lease Attorney, A13 Supply Chain & Procurement Manager, A19 Funding & Capital Advisor | 3 |
-| S29 | **Risk assessment & insurance** | Build risk registers, specify coverage, plan for hurricanes and floods, and continuity. | A23 Risk & Insurance Advisor, A03 Critical Reviewer (Red Team), A21 Business & Lease Attorney, A13 Supply Chain & Procurement Manager | 4 |
-| S30 | **Tax compliance (Florida)** | Sales tax (DR-1, 7% Miami-Dade), resort tax, local business tax, payroll tax filings. | A20 Accountant & Tax Specialist, A22 Permitting & Regulatory Expediter, A18 Financial Planning & Analysis (FP&A) Analyst | 3 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S27 | **Permits and licensing navigation** | `permits-licensing` | Map and sequence every state, county and city approval to open a café in Miami (DBPR, CU, BTR, DERM, fire, sidewalk café). | `permitting-expediter`, `food-safety-compliance-specialist`, `business-lease-attorney`, `cafe-design-buildout-manager` | 4 |
+| S28 | **Contract drafting and review** | `contract-review` | Draft and review supplier, contractor, partnership and investor agreements, and flag risky terms. | `business-lease-attorney`, `supply-chain-procurement-manager`, `funding-capital-advisor` | 3 |
+| S29 | **Risk assessment and insurance** | `risk-insurance` | Maintain the risk register, specify insurance coverage, and plan for hurricanes, floods and business continuity. | `risk-insurance-advisor`, `red-team-reviewer`, `business-lease-attorney`, `supply-chain-procurement-manager` | 4 |
+| S30 | **Florida tax compliance** | `florida-tax-compliance` | Handle sales tax, resort tax, local business taxes and payroll taxes for a Miami café. | `accountant-tax-specialist`, `permitting-expediter`, `fpa-analyst` | 3 |
 
 ### Marketing & technology
 
-| ID | Skill | What it does | Used by | # |
-|---|---|---|---|---|
-| S32 | **Brand & visual identity** | Develop naming, logo, color, store look and brand voice. | A24 Brand Strategist & Creative Director, A09 Café Design & Buildout Manager, A07 Miami Cultural & Bilingual Market Advisor, A30 Sustainability & Ethical Sourcing Advisor | 4 |
-| S33 | **Bilingual copywriting (EN/ES)** | Write menus, signs, posts and emails in English and Spanish (Portuguese where useful). | A07 Miami Cultural & Bilingual Market Advisor, A25 Digital Marketing & Social Media Manager, A26 CRM, Loyalty & Growth Manager, A27 PR & Community Partnerships Manager, A24 Brand Strategist & Creative Director | 5 |
-| S34 | **Social media & content creation** | Plan and create photo/video content, creator collaborations and campaigns. | A25 Digital Marketing & Social Media Manager, A24 Brand Strategist & Creative Director, A27 PR & Community Partnerships Manager, A11 Head of Coffee (Beverage Program Director) | 4 |
-| S35 | **Local SEO & review management** | Optimize Google Business Profile and maps listings; manage and respond to reviews. | A25 Digital Marketing & Social Media Manager, A26 CRM, Loyalty & Growth Manager, A29 Data & BI Analyst | 3 |
-| S36 | **CRM, loyalty & email/SMS** | Design loyalty rules, segments and automated win-back and birthday campaigns. | A26 CRM, Loyalty & Growth Manager, A28 Technology & POS Systems Specialist, A29 Data & BI Analyst | 3 |
-| S37 | **PR & partnerships** | Pitch media, build community and B2B partnerships, plan events. | A27 PR & Community Partnerships Manager, A24 Brand Strategist & Creative Director, A07 Miami Cultural & Bilingual Market Advisor, A02 Business Strategist | 4 |
-| S38 | **POS & systems integration** | Compare and configure POS, online ordering, delivery, payroll and accounting integrations. | A28 Technology & POS Systems Specialist, A20 Accountant & Tax Specialist, A26 CRM, Loyalty & Growth Manager, A14 Café Operations Manager | 4 |
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S32 | **Brand and visual identity** | `brand-identity` | Develop the café's name, positioning statement, logo direction, colors, store look and brand voice. | `brand-creative-director`, `cafe-design-buildout-manager`, `miami-cultural-advisor`, `sustainability-sourcing-advisor` | 4 |
+| S33 | **Bilingual copywriting (English/Spanish)** | `bilingual-copywriting` | Write menus, signs, posts and emails in natural English and Spanish (Portuguese where useful). | `miami-cultural-advisor`, `digital-marketing-manager`, `crm-loyalty-growth-manager`, `pr-partnerships-manager`, `brand-creative-director` | 5 |
+| S34 | **Social media and content creation** | `social-content` | Plan and create photo and video content, creator collaborations and campaigns for Instagram and TikTok. | `digital-marketing-manager`, `brand-creative-director`, `pr-partnerships-manager`, `head-of-coffee` | 4 |
+| S35 | **Local SEO and review management** | `local-seo-reviews` | Optimize the Google Business Profile and map listings, and manage reviews honestly. | `digital-marketing-manager`, `crm-loyalty-growth-manager`, `data-bi-analyst` | 3 |
+| S36 | **CRM, loyalty and email/SMS** | `crm-loyalty` | Design the loyalty program, customer segments and automated campaigns (welcome, birthday, win-back). | `crm-loyalty-growth-manager`, `pos-systems-specialist`, `data-bi-analyst` | 3 |
+| S37 | **PR and partnerships** | `pr-partnerships` | Pitch local press, build community and business partnerships, and plan events. | `pr-partnerships-manager`, `brand-creative-director`, `miami-cultural-advisor`, `business-strategist` | 4 |
+| S38 | **POS and systems integration** | `pos-integration` | Compare and configure the POS, online ordering, delivery, payroll, accounting and network systems. | `pos-systems-specialist`, `accountant-tax-specialist`, `crm-loyalty-growth-manager`, `cafe-operations-manager` | 4 |
+
+### Team building (meta)
+
+| ID | Skill | Folder | What it does | Used by | # |
+|---|---|---|---|---|---|
+| S42 | **Agent authoring** | `agent-authoring` | Create and improve Claude Code project subagents in .claude/agents/ following the official format and this team's conventions. | `team-architect` | 1 |
+| S43 | **Skill authoring** | `skill-authoring` | Create and improve Claude Code project skills in .claude/skills/<name>/SKILL.md following the official format and this team's conventions. | `team-architect` | 1 |
+
+### Entry-point skills (for the user)
+| Skill | Runs in | What it does |
+|---|---|---|
+| `/ask-experts [question]` | `expert-orchestrator` | Sends a question to the team and returns one combined answer |
+| `/improve-team [request]` | `team-architect` | Adds or improves agents and skills (user-invoked only) |
 
 ## 3. Agent → skill summary
-Every agent also has the shared foundation skills S01–S03.
+Every agent also preloads the shared foundation skills `project-docs-retrieval`, `web-research-citations` and `assumption-logging`.
 
-| ID | Agent | Skills (beyond S01–S03) |
-|---|---|---|
-| A01 | Engagement Lead (Chief of Staff) | S04 Executive briefing, S13 KPI design & dashboards, S40 Team orchestration, S41 Critical thinking & devil's advocacy |
-| A02 | Business Strategist | S04 Executive briefing, S05 Financial modeling, S06 Scenario & sensitivity analysis, S08 Market sizing & demand analysis, S11 Competitor mapping & benchmarking, S31 Capital raising & lender packages, S37 PR & partnerships |
-| A03 | Critical Reviewer (Red Team) | S04 Executive briefing, S05 Financial modeling, S06 Scenario & sensitivity analysis, S29 Risk assessment & insurance, S41 Critical thinking & devil's advocacy |
-| A04 | Market Research Analyst | S08 Market sizing & demand analysis, S09 Demographic & census data analysis, S10 Survey & interview design, S12 Geospatial & foot-traffic analysis |
-| A05 | Customer Insights Strategist | S08 Market sizing & demand analysis, S09 Demographic & census data analysis, S10 Survey & interview design |
-| A06 | Competitive Intelligence Analyst | S11 Competitor mapping & benchmarking, S12 Geospatial & foot-traffic analysis |
-| A07 | Miami Cultural & Bilingual Market Advisor | S09 Demographic & census data analysis, S10 Survey & interview design, S19 Recipe & menu development, S32 Brand & visual identity, S33 Bilingual copywriting (EN/ES), S37 PR & partnerships |
-| A08 | Site Selection & Commercial Real Estate Advisor | S04 Executive briefing, S05 Financial modeling, S06 Scenario & sensitivity analysis, S08 Market sizing & demand analysis, S09 Demographic & census data analysis, S11 Competitor mapping & benchmarking, S12 Geospatial & foot-traffic analysis, S14 Lease analysis & negotiation |
-| A09 | Café Design & Buildout Manager | S15 Space planning & workflow layout, S16 Construction budgeting & scheduling, S17 Equipment specification, S27 Permits & licensing navigation, S32 Brand & visual identity |
-| A10 | Equipment & Facilities Engineer | S15 Space planning & workflow layout, S16 Construction budgeting & scheduling, S17 Equipment specification, S20 Supplier sourcing & negotiation |
-| A11 | Head of Coffee (Beverage Program Director) | S07 Unit economics & menu costing, S11 Competitor mapping & benchmarking, S15 Space planning & workflow layout, S17 Equipment specification, S18 Coffee quality & sensory evaluation, S19 Recipe & menu development, S20 Supplier sourcing & negotiation, S34 Social media & content creation, S39 Sustainability & sourcing ethics |
-| A12 | Food & Pastry Program Specialist | S07 Unit economics & menu costing, S19 Recipe & menu development, S20 Supplier sourcing & negotiation, S23 Food-safety regulations (Florida DBPR) |
-| A13 | Supply Chain & Procurement Manager | S05 Financial modeling, S07 Unit economics & menu costing, S18 Coffee quality & sensory evaluation, S20 Supplier sourcing & negotiation, S21 Inventory & commodity risk management, S28 Contract drafting & review, S29 Risk assessment & insurance, S39 Sustainability & sourcing ethics |
-| A14 | Café Operations Manager | S07 Unit economics & menu costing, S13 KPI design & dashboards, S15 Space planning & workflow layout, S21 Inventory & commodity risk management, S22 SOP & checklist writing, S23 Food-safety regulations (Florida DBPR), S24 Labor scheduling & wage modeling, S26 Training & coaching, S38 POS & systems integration |
-| A15 | Food Safety & Health Compliance Specialist | S22 SOP & checklist writing, S23 Food-safety regulations (Florida DBPR), S27 Permits & licensing navigation |
-| A16 | Barista Training & Quality Coach | S17 Equipment specification, S18 Coffee quality & sensory evaluation, S22 SOP & checklist writing, S26 Training & coaching |
-| A17 | HR & Talent Manager | S22 SOP & checklist writing, S24 Labor scheduling & wage modeling, S25 Florida employment law, S26 Training & coaching |
-| A18 | Financial Planning & Analysis (FP&A) Analyst | S04 Executive briefing, S05 Financial modeling, S06 Scenario & sensitivity analysis, S07 Unit economics & menu costing, S13 KPI design & dashboards, S14 Lease analysis & negotiation, S16 Construction budgeting & scheduling, S21 Inventory & commodity risk management, S24 Labor scheduling & wage modeling, S30 Tax compliance (Florida), S31 Capital raising & lender packages, S41 Critical thinking & devil's advocacy |
-| A19 | Funding & Capital Advisor | S04 Executive briefing, S05 Financial modeling, S06 Scenario & sensitivity analysis, S28 Contract drafting & review, S31 Capital raising & lender packages |
-| A20 | Accountant & Tax Specialist | S22 SOP & checklist writing, S25 Florida employment law, S30 Tax compliance (Florida), S38 POS & systems integration |
-| A21 | Business & Lease Attorney | S04 Executive briefing, S14 Lease analysis & negotiation, S25 Florida employment law, S27 Permits & licensing navigation, S28 Contract drafting & review, S29 Risk assessment & insurance, S31 Capital raising & lender packages |
-| A22 | Permitting & Regulatory Expediter | S16 Construction budgeting & scheduling, S23 Food-safety regulations (Florida DBPR), S27 Permits & licensing navigation, S30 Tax compliance (Florida) |
-| A23 | Risk & Insurance Advisor | S04 Executive briefing, S06 Scenario & sensitivity analysis, S12 Geospatial & foot-traffic analysis, S14 Lease analysis & negotiation, S21 Inventory & commodity risk management, S22 SOP & checklist writing, S29 Risk assessment & insurance |
-| A24 | Brand Strategist & Creative Director | S10 Survey & interview design, S11 Competitor mapping & benchmarking, S19 Recipe & menu development, S32 Brand & visual identity, S33 Bilingual copywriting (EN/ES), S34 Social media & content creation, S37 PR & partnerships |
-| A25 | Digital Marketing & Social Media Manager | S11 Competitor mapping & benchmarking, S13 KPI design & dashboards, S33 Bilingual copywriting (EN/ES), S34 Social media & content creation, S35 Local SEO & review management |
-| A26 | CRM, Loyalty & Growth Manager | S13 KPI design & dashboards, S33 Bilingual copywriting (EN/ES), S35 Local SEO & review management, S36 CRM, loyalty & email/SMS, S38 POS & systems integration |
-| A27 | PR & Community Partnerships Manager | S33 Bilingual copywriting (EN/ES), S34 Social media & content creation, S37 PR & partnerships |
-| A28 | Technology & POS Systems Specialist | S20 Supplier sourcing & negotiation, S36 CRM, loyalty & email/SMS, S38 POS & systems integration |
-| A29 | Data & BI Analyst | S05 Financial modeling, S06 Scenario & sensitivity analysis, S12 Geospatial & foot-traffic analysis, S13 KPI design & dashboards, S35 Local SEO & review management, S36 CRM, loyalty & email/SMS |
-| A30 | Sustainability & Ethical Sourcing Advisor | S20 Supplier sourcing & negotiation, S32 Brand & visual identity, S39 Sustainability & sourcing ethics |
+| Agent | Skills (beyond the shared three) |
+|---|---|
+| `engagement-lead` | `executive-briefing`, `kpi-dashboards`, `team-orchestration`, `devils-advocacy` |
+| `business-strategist` | `executive-briefing`, `financial-modeling`, `scenario-analysis`, `market-sizing`, `competitor-benchmarking`, `capital-raising`, `pr-partnerships` |
+| `red-team-reviewer` | `executive-briefing`, `financial-modeling`, `scenario-analysis`, `risk-insurance`, `devils-advocacy` |
+| `market-research-analyst` | `market-sizing`, `demographic-analysis`, `survey-interview-design`, `geospatial-foot-traffic` |
+| `customer-insights-strategist` | `market-sizing`, `demographic-analysis`, `survey-interview-design` |
+| `competitive-intelligence-analyst` | `competitor-benchmarking`, `geospatial-foot-traffic` |
+| `miami-cultural-advisor` | `demographic-analysis`, `survey-interview-design`, `recipe-menu-development`, `brand-identity`, `bilingual-copywriting`, `pr-partnerships` |
+| `site-selection-advisor` | `executive-briefing`, `financial-modeling`, `scenario-analysis`, `market-sizing`, `demographic-analysis`, `competitor-benchmarking`, `geospatial-foot-traffic`, `lease-analysis` |
+| `cafe-design-buildout-manager` | `space-planning`, `construction-budgeting`, `equipment-specification`, `permits-licensing`, `brand-identity` |
+| `equipment-facilities-engineer` | `space-planning`, `construction-budgeting`, `equipment-specification`, `supplier-sourcing` |
+| `head-of-coffee` | `menu-costing`, `competitor-benchmarking`, `space-planning`, `equipment-specification`, `coffee-quality-sensory`, `recipe-menu-development`, `supplier-sourcing`, `social-content`, `sustainable-sourcing` |
+| `food-pastry-specialist` | `menu-costing`, `recipe-menu-development`, `supplier-sourcing`, `florida-food-safety` |
+| `supply-chain-procurement-manager` | `financial-modeling`, `menu-costing`, `coffee-quality-sensory`, `supplier-sourcing`, `inventory-commodity-risk`, `contract-review`, `risk-insurance`, `sustainable-sourcing` |
+| `cafe-operations-manager` | `menu-costing`, `kpi-dashboards`, `space-planning`, `inventory-commodity-risk`, `sop-writing`, `florida-food-safety`, `labor-scheduling-wages`, `training-coaching`, `pos-integration` |
+| `food-safety-compliance-specialist` | `sop-writing`, `florida-food-safety`, `permits-licensing` |
+| `barista-training-coach` | `equipment-specification`, `coffee-quality-sensory`, `sop-writing`, `training-coaching` |
+| `hr-talent-manager` | `sop-writing`, `labor-scheduling-wages`, `florida-employment-law`, `training-coaching` |
+| `fpa-analyst` | `executive-briefing`, `financial-modeling`, `scenario-analysis`, `menu-costing`, `kpi-dashboards`, `lease-analysis`, `construction-budgeting`, `inventory-commodity-risk`, `labor-scheduling-wages`, `florida-tax-compliance`, `capital-raising`, `devils-advocacy` |
+| `funding-capital-advisor` | `executive-briefing`, `financial-modeling`, `scenario-analysis`, `contract-review`, `capital-raising` |
+| `accountant-tax-specialist` | `sop-writing`, `florida-employment-law`, `florida-tax-compliance`, `pos-integration` |
+| `business-lease-attorney` | `executive-briefing`, `lease-analysis`, `florida-employment-law`, `permits-licensing`, `contract-review`, `risk-insurance`, `capital-raising` |
+| `permitting-expediter` | `construction-budgeting`, `florida-food-safety`, `permits-licensing`, `florida-tax-compliance` |
+| `risk-insurance-advisor` | `executive-briefing`, `scenario-analysis`, `geospatial-foot-traffic`, `lease-analysis`, `inventory-commodity-risk`, `sop-writing`, `risk-insurance` |
+| `brand-creative-director` | `survey-interview-design`, `competitor-benchmarking`, `recipe-menu-development`, `brand-identity`, `bilingual-copywriting`, `social-content`, `pr-partnerships` |
+| `digital-marketing-manager` | `competitor-benchmarking`, `kpi-dashboards`, `bilingual-copywriting`, `social-content`, `local-seo-reviews` |
+| `crm-loyalty-growth-manager` | `kpi-dashboards`, `bilingual-copywriting`, `local-seo-reviews`, `crm-loyalty`, `pos-integration` |
+| `pr-partnerships-manager` | `bilingual-copywriting`, `social-content`, `pr-partnerships` |
+| `pos-systems-specialist` | `supplier-sourcing`, `crm-loyalty`, `pos-integration` |
+| `data-bi-analyst` | `financial-modeling`, `scenario-analysis`, `geospatial-foot-traffic`, `kpi-dashboards`, `local-seo-reviews`, `crm-loyalty` |
+| `sustainability-sourcing-advisor` | `supplier-sourcing`, `brand-identity`, `sustainable-sourcing` |
+| `expert-orchestrator` | `executive-briefing`, `team-orchestration`, `devils-advocacy` |
+| `team-architect` | `agent-authoring`, `skill-authoring` |
 
-## 4. Most-shared skills (build these first)
+## 4. Most-shared skills
 
-- **S04 Executive briefing**: 8 agents
-- **S05 Financial modeling**: 7 agents
-- **S06 Scenario & sensitivity analysis**: 7 agents
-- **S11 Competitor mapping & benchmarking**: 6 agents
-- **S13 KPI design & dashboards**: 6 agents
-- **S20 Supplier sourcing & negotiation**: 6 agents
-- **S22 SOP & checklist writing**: 6 agents
-- **S07 Unit economics & menu costing**: 5 agents
+- `executive-briefing`: 9 agents
+- `financial-modeling`: 7 agents
+- `scenario-analysis`: 7 agents
+- `competitor-benchmarking`: 6 agents
+- `kpi-dashboards`: 6 agents
+- `supplier-sourcing`: 6 agents
+- `sop-writing`: 6 agents
+- `menu-costing`: 5 agents
 
-## 5. Suggested build order
-1. **Phase 1 (decide the concept and the site):** A01, A02, A03, A04, A05, A06, A07, A08, A18. They answer "where, for whom, and does it pay?"
-2. **Phase 2 (fund and plan):** A19, A21, A22, A23, A09, A10, A11, A13, A24. They cover financing, lease, permits, buildout, menu and brand.
-3. **Phase 3 (open and run):** A12, A14, A15, A16, A17, A20, A25, A26, A27, A28, A29, A30. They cover staffing, operations, launch marketing and the systems needed to run the shop.
+## 5. Suggested phases
+1. **Decide the concept and the site:** business-strategist, market-research-analyst, customer-insights-strategist, competitive-intelligence-analyst, miami-cultural-advisor, site-selection-advisor, fpa-analyst, red-team-reviewer.
+2. **Fund and plan:** funding-capital-advisor, business-lease-attorney, permitting-expediter, risk-insurance-advisor, cafe-design-buildout-manager, equipment-facilities-engineer, head-of-coffee, supply-chain-procurement-manager, brand-creative-director.
+3. **Open and run:** food-pastry-specialist, cafe-operations-manager, food-safety-compliance-specialist, barista-training-coach, hr-talent-manager, accountant-tax-specialist, digital-marketing-manager, crm-loyalty-growth-manager, pr-partnerships-manager, pos-systems-specialist, data-bi-analyst, sustainability-sourcing-advisor.
 
 ## 6. Handoffs between agents (examples)
-- A08 Site Selection → A18 FP&A (occupancy % check) → A03 Red Team → A21 Attorney (lease) → A22 Expediter (permit timeline).
-- A11 Head of Coffee + A12 Food → A13 Procurement (supplier quotes) → A18 FP&A (COGS) → A14 Operations (SOPs) → A16 Training.
-- A05 Customer Insights + A07 Cultural Advisor → A24 Brand → A25 Social / A26 Loyalty / A27 PR → A29 Data (KPIs).
-- A23 Risk & Insurance gets inputs from A08 (flood zone), A09 (buildout) and A13 (supply), and feeds the costs to A18.
+- site-selection-advisor → fpa-analyst (occupancy %) → red-team-reviewer → business-lease-attorney (lease) → permitting-expediter (timeline).
+- head-of-coffee + food-pastry-specialist → supply-chain-procurement-manager (quotes) → fpa-analyst (COGS) → cafe-operations-manager (SOPs) → barista-training-coach.
+- customer-insights-strategist + miami-cultural-advisor → brand-creative-director → digital-marketing-manager / crm-loyalty-growth-manager / pr-partnerships-manager → data-bi-analyst (KPIs).
+- risk-insurance-advisor takes inputs from site-selection-advisor (flood zone), cafe-design-buildout-manager (buildout) and supply-chain-procurement-manager (supply), and feeds costs to fpa-analyst.
