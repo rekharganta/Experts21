@@ -21,6 +21,7 @@ Background research for opening an independent specialty coffee shop in Miami, F
 | 11 | Technology | [11-technology.md](11-technology.md) | POS, ordering, loyalty, payroll and accounting systems |
 | 12 | Financing | [12-financing.md](12-financing.md) | SBA loans, equity, capital stack and debt service |
 | — | **Expert roster** | [expert-roster.md](expert-roster.md) | The 30 expert agents, their job descriptions, and the 41 skills they share |
+| — | **How to talk to your experts** | [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) | Example prompts for the whole team, one expert, or changing the team |
 
 ## Headline findings
 
