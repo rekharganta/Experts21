@@ -13,6 +13,7 @@ This project is a team of **32 Claude Code subagents** ("synthetic employees") t
 | `knowledge/<agent-name>/` | Each agent's own reference shelf. Before answering, the agent checks this folder and reads only the files relevant to the question; the README in each folder says what belongs there. Put confidential files in `knowledge/<agent-name>/private/`, which is git-ignored because this repo is public. |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its persona: first name, voice and working style. |
 | `sdk/` | A Node.js script (Claude Agent SDK) that runs `site-selection-advisor` (Marcus) from the command line: `node sdk/ask-marcus.mjs "question"`. See `sdk/README.md`. |
+| `web/` | A React web app (deployed on Netlify) for chatting with any expert or asking the whole team through the orchestrator. It reads the agents, skills, knowledge folders and research at build time; the Claude API key stays in a Netlify Function. `netlify.toml` at the repo root builds it. See `web/README.md`. |
 | `outputs/<agent-name>/` | Where agents save deliverables (models, memos, checklists) when asked to produce files. |
 | `.claude/agent-memory/` | Created automatically when the orchestrator or team-architect saves lessons (project-scoped memory). |
 

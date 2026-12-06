@@ -1,0 +1,21 @@
+# Netlify builds the Experts21 web app in web/ (see web/README.md).
+# Paths below are relative to the base directory.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Keep the app out of search engines and stop it being framed by other sites.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"

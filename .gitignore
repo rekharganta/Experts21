@@ -3,3 +3,9 @@ knowledge/*/private/
 
 # Node dependencies for sdk/
 node_modules/
+
+# web/ build output and files generated from the repo at build time
+web/dist/
+web/src/generated/
+web/netlify/lib/generated/
+.netlify/
