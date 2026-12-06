@@ -45,7 +45,7 @@ You need a Netlify account (free is fine) and an Anthropic API key from the [Cla
    netlify login
    netlify link            # pick your Experts21 project
    netlify env:set ACCESS_CODE "your-passphrase"
-   netlify env:set ANTHROPIC_API_KEY "sk-ant-..." --secret
+   netlify env:set ANTHROPIC_API_KEY "sk-ant-..."
    netlify deploy --build --prod
    ```
 5. **Open the site.** Use the `*.netlify.app` link Netlify gives you. Enter your access code when asked, pick an expert or **Ask the whole team**, and ask a question.
