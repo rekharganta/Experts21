@@ -35,9 +35,19 @@ You need a Netlify account (free is fine) and an Anthropic API key from the [Cla
 1. **Import the repo.** In Netlify, choose **Add new project** > **Import an existing project** > **GitHub**, then pick `rekharganta/Experts21`. Allow access to the repo if GitHub asks.
 2. **Leave the build settings alone.** The `netlify.toml` at the repo root already sets the base directory (`web`), the build command (`npm run build`), the publish folder (`dist`), the functions folder and Node 22. Netlify shows these as filled in from the file.
 3. **Add two environment variables** before the first deploy, or redeploy after adding them. Go to **Project configuration** > **Environment variables** > **Add a variable**:
-   - `ANTHROPIC_API_KEY`: your Anthropic API key. Mark it **secret** if Netlify offers that. Its scope must include **Functions**.
+   - `ANTHROPIC_API_KEY`: your Anthropic API key. Leave the scope and deploy-context options at their defaults (all scopes, same value everywhere). Choosing scopes is a Pro/Enterprise feature; on the free plan every variable already reaches the functions. If you do limit scopes, keep **Functions** ticked.
    - `ACCESS_CODE`: any passphrase you choose. The site asks for it once per browser and sends it with every request. It stops strangers who find the URL from spending your API credit. The repo is public, so don't skip this.
-4. **Deploy.** Click **Deploy** (or **Deploys** > **Trigger deploy** > **Deploy project** if you added the variables after the first build). The build takes about a minute.
+4. **Deploy.** The variables only take effect after a new deploy. Open the **Deploys** page of your project and use **Trigger deploy** > **Deploy project**. If you can't find it, push any commit to `main` (or use the Netlify CLI below); either starts a fresh deploy. The build takes about a minute.
+
+   **Netlify CLI alternative** (if the web UI won't cooperate), from the repo root on your computer:
+   ```bash
+   npm install -g netlify-cli
+   netlify login
+   netlify link            # pick your Experts21 project
+   netlify env:set ACCESS_CODE "your-passphrase"
+   netlify env:set ANTHROPIC_API_KEY "sk-ant-..." --secret
+   netlify deploy --build --prod
+   ```
 5. **Open the site.** Use the `*.netlify.app` link Netlify gives you. Enter your access code when asked, pick an expert or **Ask the whole team**, and ask a question.
 
 Every push to `main` deploys again automatically.
