@@ -1,0 +1,16 @@
+{
+  "name": "experts21-sdk",
+  "private": true,
+  "type": "module",
+  "description": "Ask the Experts21 site-selection-advisor (Marcus) a question with the Claude Agent SDK",
+  "scripts": {
+    "ask": "node ask-marcus.mjs",
+    "check": "node ask-marcus.mjs --check"
+  },
+  "engines": {
+    "node": ">=18.14"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337"
+  }
+}

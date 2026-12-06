@@ -12,6 +12,7 @@ This project is a team of **32 Claude Code subagents** ("synthetic employees") t
 | `.claude/skills/` | 43 method skills preloaded into agents, plus two entry points: `/ask-experts` and `/improve-team`. |
 | `knowledge/<agent-name>/` | Each agent's own reference shelf. Before answering, the agent checks this folder and reads only the files relevant to the question; the README in each folder says what belongs there. Put confidential files in `knowledge/<agent-name>/private/`, which is git-ignored because this repo is public. |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its persona: first name, voice and working style. |
+| `sdk/` | A Node.js script (Claude Agent SDK) that runs `site-selection-advisor` (Marcus) from the command line: `node sdk/ask-marcus.mjs "question"`. See `sdk/README.md`. |
 | `outputs/<agent-name>/` | Where agents save deliverables (models, memos, checklists) when asked to produce files. |
 | `.claude/agent-memory/` | Created automatically when the orchestrator or team-architect saves lessons (project-scoped memory). |
 

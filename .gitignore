@@ -1,2 +1,5 @@
 # Confidential documents for agents: read locally, never pushed (the repo is public)
 knowledge/*/private/
+
+# Node dependencies for sdk/
+node_modules/
