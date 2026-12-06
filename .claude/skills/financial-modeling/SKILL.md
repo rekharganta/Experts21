@@ -14,7 +14,7 @@ Build and update startup budgets, P&L, cash-flow and break-even models for the c
 Budgets, pricing impacts, lease affordability, loan sizing, hiring decisions.
 
 ## Method
-1. Start from the illustrative model in `docs/04-costs.md` (1,200 sq ft, $70 + $18 NNN, 30 barista hrs/day at $17, COGS 30%) and the debt figures in `docs/12-financing.md`.
+1. Start from the illustrative model in `docs/04-costs.md` (1,200 sq ft, USD 70 + USD 18 NNN, 30 barista hrs/day at USD 17, COGS 30%) and the debt figures in `docs/12-financing.md`.
 2. Write the model in Python (run with Bash) or a CSV/spreadsheet, so arithmetic is reproducible; never do multi-step math in your head.
 3. Separate fixed costs (rent, salaried labor, insurance, software) from variable costs (COGS, card fees).
 4. Compute revenue = tickets/day × average ticket × operating days; show monthly for year one.

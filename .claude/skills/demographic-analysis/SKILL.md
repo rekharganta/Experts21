@@ -14,7 +14,7 @@ Pull and interpret Census/ACS, tourism and neighborhood data for Miami-Dade area
 Neighborhood profiles, segment sizing, bilingual/cultural planning.
 
 ## Method
-1. Start with county baselines in docs/01 (2.80M residents, 70.6% Hispanic, 54.5% foreign-born, median HH income $71,753).
+1. Start with county baselines in docs/01 (2.80M residents, 70.6% Hispanic, 54.5% foreign-born, median HH income USD 71,753).
 2. Get tract or ZIP data from census.gov (QuickFacts, data.census.gov) or broker reports for the site.
 3. Compare the site to county averages: age 25–39 share, income, language, daytime population.
 4. Add visitor data (GMCVB) for tourist areas.

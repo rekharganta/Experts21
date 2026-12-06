@@ -15,9 +15,9 @@ New menu items, supplier price changes, price increases, oat-milk upcharge decis
 
 ## Method
 1. List the recipe in grams/ounces: coffee, milk, syrups, garnish, cup/lid/sleeve.
-2. Price each input from supplier quotes (or docs/10 assumptions: $14/lb coffee, $4.50/gal milk, $4.00/32 oz oat).
+2. Price each input from supplier quotes (or docs/10 assumptions: USD 14/lb coffee, USD 4.50/gal milk, USD 4.00/32 oz oat).
 3. Compute cost per item and cost % at the proposed price; target ~20–25% for drinks, higher for food, blended 28–32%.
-4. Compare against Miami benchmarks (hot coffee avg $4.60, specialty $6.00, iced $5.80).
+4. Compare against Miami benchmarks (hot coffee avg USD 4.60, specialty USD 6.00, iced USD 5.80).
 5. Recommend price, modifiers (alt-milk, extra shot) and a review trigger (e.g. coffee cost +15%).
 
 ## Output

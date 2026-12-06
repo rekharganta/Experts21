@@ -89,6 +89,11 @@ else:
             warnings.append(f"skill {d}: description is long ({len(fm['description'])} chars)")
         if len(body.splitlines()) > 500:
             warnings.append(f"skill {d}: SKILL.md over 500 lines; move detail to supporting files")
+        # Claude Code substitutes $N, $ARGUMENTS and $name in SKILL.md, so "$2,000" can turn into a word of the user's input
+        for m in re.finditer(r"\$(\d|[A-Za-z_]\w*)", body):
+            if m.group(0) == "$ARGUMENTS" and fm.get("context") == "fork":
+                continue
+            errors.append(f"skill {d}: '{m.group(0)}' is read as an argument placeholder; write amounts as 'USD 2,000'")
         if fm.get("context") == "fork" and not fm.get("agent"):
             warnings.append(f"skill {d}: context: fork without agent uses general-purpose")
         skills[d] = fm

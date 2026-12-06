@@ -16,7 +16,7 @@ Deciding how much to raise and from whom; preparing applications.
 ## Method
 1. Start from docs/12: SBA 7(a) caps (prime 7.00% Nov 2026; max variable 10–13.5% by size), 10% minimum equity injection for startups.
 2. Size the raise from the startup budget plus reserve (docs/04).
-3. Model debt service (e.g. $250k over 10 yrs ≈ $40k/yr) against operating profit in each scenario.
+3. Model debt service (e.g. USD 250k over 10 yrs ≈ USD 40k/yr) against operating profit in each scenario.
 4. Assemble the lender package: plan, projections, personal financial statement, résumés, LOI, quotes, proof of equity.
 5. Compare alternatives: equipment leasing, roaster programs, friends-and-family equity or notes.
 

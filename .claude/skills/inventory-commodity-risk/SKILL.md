@@ -15,7 +15,7 @@ Ordering systems; when coffee or dairy prices move; hurricane-season prep.
 
 ## Method
 1. Set par levels from sales mix and lead times; weekly ordering cadence.
-2. Track arabica futures (around $2.70–2.80/lb late Nov 2026) and supplier price notices.
+2. Track arabica futures (around USD 2.70–2.80/lb late Nov 2026) and supplier price notices.
 3. Use fixed-price roaster contracts and two approved coffees to reduce risk.
 4. Hold buffer stock of shelf-stable items before hurricane season (June–Nov).
 5. Track waste and variance between theoretical and actual usage.

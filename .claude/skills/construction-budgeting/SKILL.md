@@ -14,7 +14,7 @@ Estimate buildout costs, compare contractor bids, and build a critical-path sche
 Budgeting a space; reviewing bids; tracking progress.
 
 ## Method
-1. Start from the budget lines in docs/04 (second-gen ~$316k vs shell ~$426k all-in).
+1. Start from the budget lines in docs/04 (second-gen ~USD 316k vs shell ~USD 426k all-in).
 2. Break buildout into trades: demo, plumbing, electrical, HVAC, millwork, finishes, signage, equipment install.
 3. Compare at least three bids line by line; check exclusions and allowances.
 4. Build the schedule: design → permits → construction → inspections → CU → DBPR licensing inspection → training → soft open.
